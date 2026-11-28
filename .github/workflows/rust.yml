@@ -21,6 +21,8 @@ jobs:
         with:
             toolchain: ${{ matrix.rust-channel }}
             target: ${{ matrix.rust-target }}
+            # v2 defaults this to deny. Keep warnings as warnings on every job.
+            build-warnings: warn
       - name: Cargo Check
         run: cargo check --target ${{ matrix.rust-target }}
       - name: Cargo Build
